@@ -16,6 +16,14 @@ export function ArrowRight({ className = 'h-4 w-4' }: IconProps) {
   );
 }
 
+export function ArrowLeft({ className = 'h-4 w-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true">
+      <path d="M20 12H5M11 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
 export function ArrowDown({ className = 'h-4 w-4' }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true">

@@ -15,17 +15,29 @@ export const SITE = {
   address: '경기도 성남시 분당구 성남대로 000 FC GROWTH 풋볼센터',
   addressShort: '분당 서현 · 실내 전용 풋볼 파크',
   hours: '평일 14:00 – 21:00 / 주말 09:00 – 18:00',
-  /** The operations product this homepage is bartered against. */
-  archiveUrl: 'https://joodh010627-cmd.github.io/Football-Center/',
 } as const;
 
+/** Full menu — mobile drawer and footer. */
 export const NAV = [
   { label: '센터 소개', href: '#about' },
   { label: '프로그램', href: '#programs' },
   { label: '코치진', href: '#coaches' },
   { label: '수업 스케줄', href: '#schedule' },
   { label: '센터 소식', href: '#news' },
+  { label: '시설 안내', href: '#facility' },
   { label: '예약·문의', href: '#contact' },
+] as const;
+
+/**
+ * Always-visible jump buttons in the header, so a visitor never has to scroll
+ * the whole page to reach the four things they actually came for.
+ * 센터 소개 is omitted on purpose — the hero already covers it.
+ */
+export const QUICK_NAV = [
+  { label: '프로그램', href: '#programs', id: 'programs' },
+  { label: '스케줄', href: '#schedule', id: 'schedule' },
+  { label: '센터 소식', href: '#news', id: 'news' },
+  { label: '예약·문의', href: '#contact', id: 'contact' },
 ] as const;
 
 export const STATS = [
@@ -38,18 +50,18 @@ export const STATS = [
 export const PRINCIPLES = [
   {
     no: '01',
-    title: '기술은 반복이 아니라 이해에서',
-    body: '드릴을 외우게 하지 않습니다. 왜 이 움직임이 필요한지 아이의 언어로 설명하고, 스스로 선택하게 합니다.',
+    title: '이기는 것보다, 즐거운 것이 먼저',
+    body: '승패로 아이를 평가하지 않습니다. 오늘 수업이 즐거웠다면 아이는 내일도 스스로 공을 찾습니다. 재미가 실력으로 이어지는 순서를 지킵니다.',
   },
   {
     no: '02',
-    title: '경기장 밖의 태도까지',
-    body: '인사, 정리, 팀원에 대한 존중. 축구장에서 배운 태도가 교실과 가정으로 이어지도록 지도합니다.',
+    title: '규칙을 지키는 것도 실력입니다',
+    body: '심판이 보지 않아도 반칙하지 않고, 넘어진 상대에게 먼저 손을 내미는 법. 페어플레이를 기술만큼 중요하게 가르칩니다.',
   },
   {
     no: '03',
-    title: '모든 수업은 기록으로 남습니다',
-    body: '출결·컨디션·성장 포인트를 매 수업 기록해 학부모님께 공유합니다. 감이 아닌 데이터로 아이를 봅니다.',
+    title: '혼자 잘하는 아이보다, 함께 잘하는 팀',
+    body: '패스 한 번, 응원 한마디가 경기를 바꿉니다. 서로를 돕는 경험을 반복하며 협동심을 머리가 아닌 몸으로 익힙니다.',
   },
 ] as const;
 
@@ -70,7 +82,7 @@ export const PROGRAMS: Program[] = [
     code: 'P.01',
     name: '유소년 클래스',
     target: '초등 1–3학년',
-    summary: '공과 친해지는 단계. 놀이형 드릴로 기본기와 운동 감각을 동시에 키웁니다.',
+    summary: '공과 친해지는 단계. 놀이처럼 진행되는 수업 속에서 기본기와 운동 감각을 함께 키웁니다.',
     focus: ['볼 컨트롤 기초', '균형 · 민첩성', '규칙과 매너', '팀 놀이'],
     duration: '주 2회 · 회당 60분',
     size: '정원 12명',
@@ -80,7 +92,7 @@ export const PROGRAMS: Program[] = [
     code: 'P.02',
     name: '성장반 클래스',
     target: '초등 4–6학년',
-    summary: '기술을 경기 상황에 적용하는 단계. 포지션별 역할과 판단 속도를 훈련합니다.',
+    summary: '기술을 경기 상황에 적용하는 단계. 포지션별 역할과 팀을 위한 판단을 함께 배웁니다.',
     focus: ['1:1 돌파', '패스 & 전환', '포지션 이해', '소그룹 전술'],
     duration: '주 2–3회 · 회당 80분',
     size: '정원 14명',
@@ -90,7 +102,7 @@ export const PROGRAMS: Program[] = [
     code: 'P.03',
     name: '엘리트 클래스',
     target: '선수 지망 · 중등',
-    summary: '전문 선수 진학을 목표로 하는 심화 과정. 개인 리포트와 영상 분석이 포함됩니다.',
+    summary: '전문 선수 진학을 목표로 하는 심화 과정. 포지션별 전술 이해와 경기 영상 분석을 함께 진행합니다.',
     focus: ['피지컬 트레이닝', '전술 이해도', '경기 영상 분석', '진학 상담'],
     duration: '주 3회 · 회당 100분',
     size: '정원 10명',
@@ -174,30 +186,90 @@ export const COACHES = [
   },
 ] as const;
 
-export const NEWS = [
+export type NewsCard = {
+  id: string;
+  date: string;
+  tag: string;
+  title: string;
+  body: string;
+  /** Card face gradient — the cards carry no photography. */
+  tone: string;
+};
+
+/** Swipeable card news. The sponsor card is spliced in by the News section. */
+export const NEWS: NewsCard[] = [
   {
+    id: 'n-recruit',
     date: '2026.08.01',
     tag: '모집',
-    title: '2026 가을학기 신입 원생 모집 안내',
-    body: '9월 개강 클래스 정원이 마감 임박입니다. 무료 체험 수업 후 등록 여부를 결정하실 수 있습니다.',
+    title: '2026 가을학기\n신입 원생 모집',
+    body: '9월 개강 클래스가 마감 임박입니다. 무료 체험 수업으로 먼저 경험해 보신 뒤 등록을 결정하실 수 있습니다.',
+    tone: 'from-green-mid to-green-deep',
   },
   {
+    id: 'n-league',
     date: '2026.07.18',
     tag: '리그',
-    title: '여름 인터널 리그 · 성장반 통합 우승',
-    body: '4주간 진행된 센터 내부 리그가 마무리되었습니다. 전 경기 기록은 Archive+에서 확인하실 수 있습니다.',
+    title: '여름 인터널 리그\n전원 완주',
+    body: '4주간의 센터 내부 리그가 마무리됐습니다. 우승 팀과 함께 페어플레이 상도 나란히 시상했습니다.',
+    tone: 'from-green to-green-dark',
   },
   {
+    id: 'n-camp',
     date: '2026.07.02',
     tag: '캠프',
-    title: '2026 여름방학 집중 캠프 결과 리포트',
-    body: '3박 4일 캠프에 참가한 38명의 개인별 성장 리포트가 학부모님께 발송되었습니다.',
+    title: '여름방학\n집중 캠프 마무리',
+    body: '3박 4일 캠프에 38명이 참가해 매일 다른 친구들과 팀을 이루며 호흡을 맞췄습니다.',
+    tone: 'from-green-dark to-ink',
   },
   {
+    id: 'n-pitch',
     date: '2026.06.20',
     tag: '시설',
-    title: 'B 구장 인조잔디 전면 교체 완료',
-    body: 'FIFA 퀄리티 인증 잔디로 교체하고 충격 흡수 패드를 보강했습니다.',
+    title: 'B 구장 인조잔디\n전면 교체 완료',
+    body: 'FIFA 퀄리티 인증 잔디로 교체하고 충격 흡수 패드를 보강해 부상 위험을 크게 줄였습니다.',
+    tone: 'from-green-mid to-green',
+  },
+  {
+    id: 'n-family',
+    date: '2026.06.05',
+    tag: '행사',
+    title: '가족 축구 클리닉\n정기 운영 시작',
+    body: '매월 첫째 주 일요일, 부모님과 아이가 한 팀이 되어 함께 뛰는 클리닉을 엽니다.',
+    tone: 'from-ink to-green-deep',
+  },
+];
+
+export const FACILITIES = [
+  {
+    no: '01',
+    title: '실내 전용 풋볼 파크',
+    body: '비와 미세먼지 걱정 없는 전천후 인조잔디 구장. FIFA 퀄리티 인증 잔디와 충격 흡수 패드를 적용했습니다.',
+    meta: 'A · B 구장 2면',
+  },
+  {
+    no: '02',
+    title: '라커룸 · 샤워 시설',
+    body: '수업 후 바로 씻고 갈아입을 수 있는 개별 라커와 온수 샤워실을 운영합니다.',
+    meta: '개별 라커 60칸',
+  },
+  {
+    no: '03',
+    title: '학부모 라운지',
+    body: '구장이 한눈에 보이는 2층 라운지. 수업을 지켜보며 편하게 기다리실 수 있습니다.',
+    meta: '2층 · 좌석 24석',
+  },
+  {
+    no: '04',
+    title: '안전 · 응급 대응',
+    body: '전 코치 응급처치 교육 이수, 자동심장충격기(AED)와 상해보험이 상시 준비되어 있습니다.',
+    meta: 'AED · 상해보험 가입',
+  },
+  {
+    no: '05',
+    title: '주차 · 통학 동선',
+    body: '건물 지하 주차장을 이용하실 수 있으며, 서현역 도보 7분 거리로 아이 혼자서도 오갈 수 있습니다.',
+    meta: '지하 주차 40대',
   },
 ] as const;
 
@@ -219,7 +291,7 @@ export const FAQ = [
     a: '실내 전용 풋볼 파크로 날씨와 무관하게 정상 수업합니다. 미세먼지 농도가 높은 날에는 공조 시스템을 강화 운영합니다.',
   },
   {
-    q: '아이의 수업 내용을 알 수 있나요?',
-    a: '매 수업 후 출결과 성장 포인트가 기록되어 Archive+ 리포트로 공유됩니다. 월 1회 코치 상담도 함께 제공합니다.',
+    q: '경쟁이 심하지는 않을까요?',
+    a: '순위를 매기기 위한 수업이 아닙니다. 실력이 다른 아이들이 한 팀에서 서로를 돕도록 팀을 구성하고, 잘한 플레이만큼 양보하고 배려한 순간도 함께 칭찬합니다.',
   },
 ] as const;

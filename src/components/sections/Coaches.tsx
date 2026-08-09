@@ -1,11 +1,10 @@
 import { COACHES } from '@/data/site';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHead } from '@/components/ui/SectionHead';
-import { PitchLines } from '@/components/graphics/PitchLines';
 
 export function Coaches() {
   return (
-    <section id="coaches" className="scroll-mt-20 bg-paper py-20 md:py-32">
+    <section id="coaches" className="section-anchor bg-paper py-20 md:py-32">
       <div className="shell">
         <SectionHead
           eyebrow="Coaching staff"
@@ -23,10 +22,6 @@ export function Coaches() {
           {COACHES.map((c, i) => (
             <Reveal key={c.name} delay={i * 80} className="bg-paper">
               <article className="group relative h-full overflow-hidden p-7 transition-colors duration-500 hover:bg-green md:p-8">
-                <PitchLines
-                  className="pointer-events-none absolute -bottom-10 -right-10 h-56 w-64 text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  opacity={0.12}
-                />
                 <div className="relative">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full border border-green/25 text-[13px] font-bold tracking-wide text-green transition-colors duration-500 group-hover:border-gold group-hover:text-gold">
                     {c.initials}

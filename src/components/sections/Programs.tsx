@@ -9,7 +9,7 @@ export function Programs() {
   const [openId, setOpenId] = useState<string>(PROGRAMS[0].id);
 
   return (
-    <section id="programs" className="scroll-mt-20 bg-paper-warm py-20 md:py-32">
+    <section id="programs" className="section-anchor bg-paper-warm py-20 md:py-32">
       <div className="shell">
         <SectionHead
           eyebrow="Programs"

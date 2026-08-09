@@ -17,7 +17,7 @@ export function Schedule() {
   const rows = SCHEDULE[day] ?? [];
 
   return (
-    <section id="schedule" className="scroll-mt-20 bg-paper-warm py-20 md:py-32">
+    <section id="schedule" className="section-anchor bg-paper-warm py-20 md:py-32">
       <div className="shell">
         <div className="md:flex md:items-end md:justify-between md:gap-10">
           <SectionHead

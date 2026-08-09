@@ -2,9 +2,7 @@ import { NAV, SITE } from '@/data/site';
 import { Crest } from '@/components/graphics/Crest';
 import { Plus } from '@/components/graphics/Icons';
 
-type Props = { onOpenArchive: () => void };
-
-export function Footer({ onOpenArchive }: Props) {
+export function Footer() {
   return (
     <footer className="grain relative overflow-hidden bg-green-deep pb-[calc(88px+env(safe-area-inset-bottom))] pt-16 md:pb-14 md:pt-24">
       <div className="shell relative">
@@ -15,7 +13,7 @@ export function Footer({ onOpenArchive }: Props) {
               <span className="text-[19px] font-bold tracking-[0.14em]">FC GROWTH</span>
             </span>
             <p className="mt-6 max-w-xs text-[13.5px] leading-[1.85] text-white/55">
-              기술, 인성, 팀워크를 갖춘 미래의 리더를 만듭니다.
+              즐거움, 페어플레이, 협동심을 함께 배웁니다.
               <br />
               유소년 축구교실 {SITE.nameKo}.
             </p>
@@ -58,16 +56,16 @@ export function Footer({ onOpenArchive }: Props) {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenArchive}
-          className="group mt-8 flex w-full items-center justify-between gap-4 rounded-2xl border border-white/12 px-5 py-4 text-left transition-colors hover:border-gold/50 md:px-6"
-        >
+        <div className="mt-8 flex w-full items-center justify-between gap-4 rounded-2xl border border-white/12 px-5 py-4 md:px-6">
           <span className="text-[12.5px] leading-relaxed text-white/50">
-            이 홈페이지는 <span className="font-semibold text-white">Archive<span className="text-gold">+</span></span> 파트너십으로 제작되었습니다.
+            이 홈페이지는{' '}
+            <span className="font-semibold text-white">
+              Archive<span className="text-gold">+</span>
+            </span>{' '}
+            파트너십으로 제작되었습니다.
           </span>
-          <Plus className="h-4 w-4 shrink-0 text-gold transition-transform duration-500 ease-smooth group-hover:rotate-90" />
-        </button>
+          <Plus className="h-4 w-4 shrink-0 text-gold" />
+        </div>
 
         <div className="mt-8 flex flex-col gap-3 text-[11.5px] text-white/35 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} FC GROWTH FOOTBALL CENTER. ALL RIGHTS RESERVED.</p>

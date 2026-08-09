@@ -3,9 +3,9 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      /* Single typeface across the whole site — Pretendard, nothing else. */
       fontFamily: {
-        sans: ['Pretendard Variable', 'Pretendard', 'Inter', '-apple-system', 'system-ui', 'sans-serif'],
-        display: ['Instrument Serif', 'Times New Roman', 'serif'],
+        sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'system-ui', 'sans-serif'],
       },
       colors: {
         /** Brand green — every dark surface on the site is one of these three. */

@@ -1,4 +1,4 @@
-const PHRASE = ['GROWTH THROUGH FOOTBALL', 'TECHNIQUE', 'CHARACTER', 'TEAMWORK', 'SINCE 2014'];
+const PHRASE = ['GROWTH THROUGH FOOTBALL', 'FUN FIRST', 'FAIR PLAY', 'TEAMWORK', 'SINCE 2014'];
 
 /** Endless ticker band — the seam between the hero and the editorial sections. */
 export function Marquee() {

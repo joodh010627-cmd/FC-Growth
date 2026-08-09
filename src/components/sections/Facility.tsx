@@ -1,78 +1,60 @@
+import { FACILITIES } from '@/data/site';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHead } from '@/components/ui/SectionHead';
-import { PitchLines } from '@/components/graphics/PitchLines';
-
-const CARDS = [
-  {
-    no: '01',
-    title: '실내 전용 풋볼 파크',
-    body: '비와 미세먼지 걱정 없는 전천후 인조잔디 구장. FIFA 퀄리티 인증 잔디와 충격 흡수 패드를 적용했습니다.',
-    tone: 'from-green-mid to-green-deep',
-  },
-  {
-    no: '02',
-    title: '라커룸 · 샤워 시설',
-    body: '수업 후 바로 씻고 갈아입을 수 있는 개별 라커와 온수 샤워실을 운영합니다.',
-    tone: 'from-green to-green-dark',
-  },
-  {
-    no: '03',
-    title: '학부모 라운지',
-    body: '구장이 한눈에 보이는 2층 라운지. 수업을 지켜보며 기다리실 수 있습니다.',
-    tone: 'from-ink to-green-deep',
-  },
-  {
-    no: '04',
-    title: '안전 · 응급 대응',
-    body: '전 코치 응급처치 교육 이수, 자동심장충격기(AED)와 상해보험이 상시 준비되어 있습니다.',
-    tone: 'from-green-dark to-ink',
-  },
-];
+import { ArrowRight } from '@/components/graphics/Icons';
 
 export function Facility() {
   return (
-    <section className="bg-paper py-20 md:py-32">
+    <section id="facility" className="section-anchor bg-paper py-20 md:py-32">
       <div className="shell">
-        <SectionHead
-          eyebrow="Facility"
-          title={
-            <>
-              날씨와 상관없이,
-              <br />
-              매주 같은 컨디션으로
-            </>
-          }
-          description="아이가 오래 머무는 공간이기에 구장만큼 부대시설에도 기준을 두었습니다."
-        />
-      </div>
-
-      <Reveal className="mt-12 md:mt-16">
-        <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:gap-6 md:px-10 lg:px-14">
-          {CARDS.map((c) => (
-            <article
-              key={c.no}
-              className={`group relative w-[78vw] max-w-[380px] shrink-0 snap-start overflow-hidden rounded-3xl bg-gradient-to-br ${c.tone} p-7 md:w-[38vw] md:p-9 lg:w-[26vw]`}
+        <div className="md:flex md:items-end md:justify-between md:gap-10">
+          <SectionHead
+            eyebrow="Facility"
+            title={
+              <>
+                날씨와 상관없이,
+                <br />
+                매주 같은 컨디션으로
+              </>
+            }
+            description="아이가 오래 머무는 공간이기에 구장만큼 부대시설에도 기준을 두었습니다."
+          />
+          <Reveal delay={100}>
+            <a
+              href="#contact"
+              className="group mt-6 hidden items-center gap-2 whitespace-nowrap text-[13.5px] font-semibold text-green md:inline-flex"
             >
-              <div className="grain absolute inset-0" />
-              <PitchLines
-                className="absolute -bottom-16 -right-16 h-72 w-80 text-white transition-transform duration-1000 ease-smooth group-hover:scale-110"
-                opacity={0.13}
-              />
-              <div className="relative flex h-full min-h-[300px] flex-col md:min-h-[340px]">
-                <span className="text-[11px] font-semibold tracking-wide text-gold">{c.no}</span>
-                <h3 className="mt-auto text-[22px] font-semibold leading-snug tracking-tightest text-white md:text-[26px]">
-                  {c.title}
-                </h3>
-                <p className="mt-4 text-[13.5px] leading-[1.8] text-white/65">{c.body}</p>
-              </div>
-            </article>
-          ))}
-          <span className="w-1 shrink-0 md:w-6" aria-hidden="true" />
+              시설 견학 문의
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+          </Reveal>
         </div>
-      </Reveal>
 
-      <div className="shell mt-6">
-        <p className="text-[11px] tracking-wide text-ink-muted">← 옆으로 밀어서 더 보기</p>
+        <ul className="mt-10 border-t border-ink-line md:mt-14">
+          {FACILITIES.map((f, i) => (
+            <Reveal as="li" key={f.no} delay={i * 70} className="border-b border-ink-line">
+              <article className="group flex flex-col gap-3 py-6 md:flex-row md:items-baseline md:gap-10 md:py-8">
+                <div className="flex shrink-0 items-center gap-3 md:w-44 md:flex-col md:items-start md:gap-2">
+                  <span className="text-[12.5px] font-semibold tabular-nums tracking-wide text-gold">
+                    {f.no}
+                  </span>
+                  <span className="rounded-full border border-green/20 px-2.5 py-0.5 text-[11px] font-semibold text-green">
+                    {f.meta}
+                  </span>
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-[17px] font-semibold leading-snug tracking-tightest text-ink transition-colors duration-300 group-hover:text-green md:text-[22px]">
+                    {f.title}
+                  </h3>
+                  <p className="mt-2.5 text-[13.5px] leading-[1.8] text-ink-soft md:text-[14.5px]">
+                    {f.body}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );

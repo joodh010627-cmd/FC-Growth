@@ -1,7 +1,5 @@
 import { SITE } from '@/data/site';
 import { useScrollY } from '@/hooks/useScrollY';
-import { PitchLines } from '@/components/graphics/PitchLines';
-import { Crest } from '@/components/graphics/Crest';
 import { ArrowDown, ArrowRight } from '@/components/graphics/Icons';
 
 const FACTS = [
@@ -24,15 +22,6 @@ export function Hero() {
             'radial-gradient(120% 90% at 50% 0%, #00794A 0%, #006039 38%, #00301C 100%)',
         }}
       />
-      <PitchLines
-        className="absolute left-1/2 top-[52%] h-[130%] w-[190%] -translate-x-1/2 -translate-y-1/2 text-white md:w-[115%]"
-        opacity={0.11}
-      />
-
-      {/* Desktop only: the crest fills the empty right half of the wide hero. */}
-      <Crest
-        className="pointer-events-none absolute -right-10 top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 animate-float-slow text-white/8 lg:block xl:right-8"
-      />
 
       {/* soft light blooms */}
       <div className="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 animate-float-slow rounded-full bg-green-soft/20 blur-3xl" />
@@ -42,7 +31,7 @@ export function Hero() {
       />
 
       <div
-        className="relative flex min-h-[100svh] flex-col justify-end pb-10 pt-28 md:justify-center md:pb-28 md:pt-32"
+        className="relative flex min-h-[100svh] flex-col justify-end pb-10 pt-[124px] md:justify-center md:pb-28 md:pt-32"
         style={{ transform: `translate3d(0, ${shift * -0.16}px, 0)` }}
       >
         <div className="shell">
@@ -60,19 +49,16 @@ export function Hero() {
           >
             축구로 배우는
             <br />
-            성장,
-            <span className="ml-3 font-display font-normal italic tracking-normal text-gold">
-              Growth
-            </span>
+            성장,<span className="ml-3 text-gold">Growth</span>
           </h1>
 
           <p
             className="mt-7 max-w-xl text-[15px] leading-[1.85] text-white/70 opacity-0 md:mt-8 md:text-[17px]"
             style={{ animation: 'sheet-in 900ms cubic-bezier(0.22,1,0.36,1) 380ms both' }}
           >
-            기술, 인성, 팀워크를 갖춘 미래의 리더를 만듭니다.{' '}
+            이기는 법보다 즐기는 법을 먼저 배웁니다.{' '}
             <br className="hidden sm:block" />
-            매 수업이 기록으로 남는 유소년 축구교실, FC GROWTH.
+            페어플레이와 협동심을 함께 기르는 유소년 축구교실, FC GROWTH.
           </p>
 
           <div

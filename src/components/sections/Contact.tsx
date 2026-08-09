@@ -56,7 +56,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="grain relative scroll-mt-20 overflow-hidden bg-green py-20 md:py-32">
+    <section id="contact" className="grain relative section-anchor overflow-hidden bg-green py-20 md:py-32">
       <div
         className="absolute inset-0"
         style={{ background: 'radial-gradient(110% 80% at 85% 10%, #00794A 0%, #006039 45%, #00301C 100%)' }}

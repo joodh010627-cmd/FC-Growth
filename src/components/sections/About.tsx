@@ -2,11 +2,10 @@ import { PRINCIPLES, STATS } from '@/data/site';
 import { Reveal } from '@/components/ui/Reveal';
 import { CountUp } from '@/components/ui/CountUp';
 import { SectionHead } from '@/components/ui/SectionHead';
-import { Crest } from '@/components/graphics/Crest';
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-20 bg-paper py-20 md:py-32">
+    <section id="about" className="section-anchor bg-paper py-20 md:py-32">
       <div className="shell">
         <SectionHead
           eyebrow="About the centre"
@@ -17,20 +16,18 @@ export function About() {
               계속 하고 싶은 아이로.
             </>
           }
-          description="FC GROWTH는 승부보다 과정을 먼저 가르칩니다. 아이가 축구를 오래 사랑할 수 있도록, 첫 발을 떼는 순간부터 선수를 꿈꾸는 순간까지 단계별로 함께합니다."
+          description="FC GROWTH는 승부보다 과정을 먼저 가르칩니다. 서로 밀어주고 규칙을 지키는 즐거움을 알게 되면 실력은 자연스럽게 따라옵니다. 첫 발을 떼는 순간부터 선수를 꿈꾸는 순간까지 단계별로 함께합니다."
         />
 
         <div className="mt-14 grid gap-x-10 gap-y-14 md:mt-20 lg:grid-cols-[1.05fr_1fr]">
           {/* Statement plate */}
           <Reveal>
             <div className="grain relative overflow-hidden rounded-3xl bg-green px-7 py-12 md:px-12 md:py-16">
-              <Crest className="absolute -right-6 -top-6 h-40 w-40 text-white/8" />
               <p className="text-[10px] tracking-label text-gold">OUR PROMISE</p>
               <p className="mt-6 text-[22px] font-semibold leading-[1.5] tracking-[-0.02em] text-white md:text-[28px]">
                 “공을 잘 차는 법보다
                 <br />
-                <span className="font-display font-normal italic text-gold">넘어져도 다시 뛰는 법</span>
-                을
+                <span className="text-gold">함께 뛰는 즐거움</span>을
                 <br />
                 먼저 가르칩니다.”
               </p>
